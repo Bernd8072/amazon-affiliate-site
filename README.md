@@ -19,7 +19,7 @@ Hoster hochgeladen werden.
 | `impressum.html` | Impressum (Vorlage, ausfüllen!) |
 | `datenschutz.html` | Datenschutzerklärung (Vorlage, ausfüllen!) |
 | `css/style.css` | Layout |
-| `img/*.png` | Eigene Illustrationen (keine Produktfotos) |
+| `img/*.jpg` | Produktfotos (LEGO/Amazon), Stand 18.12.2026 |
 
 Preise und Bewertungen: Stand 18.12.2026, abgerufen aus öffentlichen Amazon-Listen.
 Sie sollten regelmäßig aktualisiert werden (siehe unten „Inhalt pflegen“).
