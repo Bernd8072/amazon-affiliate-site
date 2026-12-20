@@ -20,6 +20,7 @@ Hoster hochgeladen werden.
 | `datenschutz.html` | Datenschutzerklärung (Vorlage, ausfüllen!) |
 | `css/style.css` | Layout |
 | `img/*.jpg` | Produktfotos (LEGO/Amazon), Stand 18.12.2026 |
+| `img/products/<ASIN>.jpg` | Zusätzliches Produktfoto pro Artikel (lizenziert) |
 
 Preise und Bewertungen: Stand 18.12.2026, abgerufen aus öffentlichen Amazon-Listen.
 Sie sollten regelmäßig aktualisiert werden (siehe unten „Inhalt pflegen“).
@@ -155,6 +156,23 @@ Tabellen in den Artikeln automatisch neu befüllt.
 
 ---
 
+## Produktfotos einsetzen
+
+Die Bestseller-Tabellen haben ein Bildschema: `products.json` enthält alle
+Produkte mit ASIN und Zieldatei. Das Skript `tools/build_images.py` prüft für
+jedes Produkt eine lizenzierte Bilddatei und setzt eine kleine Vorschau in die
+Tabelle ein.
+
+- Bild ablegen: `img/products/<ASIN>.jpg` (oder `.jpeg`, `.png`, `.webp`)
+- Ausführen: `python3 tools/build_images.py`
+- Das Skript ist idempotent: schon eingesetzte Fotos werden nicht doppelt gesetzt.
+
+Ohne Bilddatei bleibt die Zeile unverändert; das Skript listet die fehlenden
+ASINs auf. Bitte nur Bilder verwenden, die du für die Website rechtlich darfst
+(eigene Aufnahmen, freigegebene Herstellerfotos oder Bilder über die offiziellen
+Amazon-PA-API-/SiteStripe-Wege). Direktes Herunterladen von amazon.de ist nicht
+erlaubt.
+
 ## Rechtliche Hinweise (Kurzfassung)
 
 - **Impressum** und **Datenschutzerklärung** sind Pflicht (§ 5 DDG bzw. DSGVO/TDDDG).
@@ -164,8 +182,10 @@ Tabellen in den Artikeln automatisch neu befüllt.
 - **Preisangaben:** Die genannten Preise sind Momentaufnahmen mit Datum. Bei
   regelmäßiger Aktualisierung ist das üblich und zulässig; für den sofortigen Verkauf
   gilt der auf der Produktseite angezeigte Preis.
-- **Produktbilder:** Nur mit Erlaubnis verwenden. Diese Website nutzt bewusst keine
-  Produktbilder – nur Text und Links.
+- **Produktbilder:** Nur mit Erlaubnis oder über die offiziellen
+  Amazon-PA-API-/SiteStripe-Wege verwenden. Direktes Herunterladen von amazon.de
+  ist nicht erlaubt. Die vorhandenen LEGO-/Echo-Fotos sind als solche dokumentiert;
+  weitere Produktfotos nur nach lizenzierter Bereitstellung.
 - Diese Punkte sind allgemeine Hinweise und keine Rechtsberatung.
 
 ---

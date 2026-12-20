@@ -103,6 +103,25 @@ figure figcaption {
   background: var(--soft);
 }
 
+td .product-thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: var(--soft);
+}
+
+td:has(> .product-thumb) {
+  display: flex;
+  align-items: flex-start;
+}
+
+td:has(> .product-thumb) a {
+  min-width: 0;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
